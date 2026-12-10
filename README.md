@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://nightly.link/bentleyplayz59-creator/BentleyPlayz-FastFood2/workflows/main/main/BentleyPlayz-Smapi-DLL.zip"><img src="https://img.shields.io/badge/DOWNLOAD-Latest%20DLL%20Artifact-16A34A?style=for-the-badge&logo=githubactions" alt="Download latest DLL build artifact" /></a>
+  <a href="https://nightly.link/bentleyplayz59-creator/BentleyPlayz-FastFood2/workflows/main/main/BentleyPlayz-FastFood2.zip"><img src="https://img.shields.io/badge/DOWNLOAD-Latest%20Mod%20ZIP-16A34A?style=for-the-badge&logo=githubactions" alt="Download latest installable mod ZIP artifact" /></a>
   <a href="https://discord.gg/g88sJZpdq9">Discord Support</a>
 </p>
 
@@ -15,13 +15,13 @@ This is a legacy Bentley Playz Door Fix / Fast Food build repository currently u
 
 ## Build artifact status
 
-The current workflow compiles the BentleyPlayz.FastFoodUsefulStuff.Smapi.dll project and uploads the raw DLL (and matching PDB when available) as the BentleyPlayz-Smapi-DLL Actions artifact.
+The workflow compiles the SMAPI component, preserves the raw DLL build artifact, and packages an installable ZIP containing the manifest and compiled DLL under one top-level BentleyPlayz.FastFoodUsefulStuff folder.
 
-**Important:** This artifact is a raw DLL build output, not a complete installable SMAPI mod ZIP. Do not treat it as a standalone mod release. The installable package and release workflow should be added after the upgrade is ready and the complete mod folder can be validated.
+**Development preview:** This legacy project is undergoing upgrade work. The ZIP is a CI package for testing, not a declaration that the project is stable. Version tags publish preview/stable GitHub Releases according to the tag name; tags containing a hyphen are marked prerelease.
 
 ## Build
 
-Run the repository's GitHub Actions workflow from the Actions tab or push a commit to main. The latest successful DLL artifact is linked above.
+Run the repository's GitHub Actions workflow from the Actions tab or push a commit to main. The latest successful installable ZIP artifact is linked above. The raw DLL artifact remains available separately in the Actions run.
 
 ## Support
 

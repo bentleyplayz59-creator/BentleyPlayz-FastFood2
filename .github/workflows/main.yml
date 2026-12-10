@@ -5,6 +5,11 @@ on:
   push:
     branches:
       - main
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -35,7 +40,34 @@ jobs:
             **/bin/Release/**/BentleyPlayz.FastFoodUsefulStuff.Smapi.dll
             **/bin/Release/**/BentleyPlayz.FastFoodUsefulStuff.Smapi.pdb
 
-      - name: Upload finished ZIP
-        uses: Pathoschild/SMAPI-ModBuildWorkflow/upload-release-artifacts@v1
+      - name: Package installable SMAPI mod ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          DLL="$(find . -path '*/bin/Release/*/BentleyPlayz.FastFoodUsefulStuff.Smapi.dll' -print -quit)"
+          test -n "$DLL"
+          mkdir -p package/BentleyPlayz.FastFoodUsefulStuff
+          cp manifest.json package/BentleyPlayz.FastFoodUsefulStuff/manifest.json
+          cp "$DLL" package/BentleyPlayz.FastFoodUsefulStuff/
+          (cd package && zip -r ../BentleyPlayz-FastFood2.zip BentleyPlayz.FastFoodUsefulStuff)
+          unzip -Z1 BentleyPlayz-FastFood2.zip | grep -qx 'BentleyPlayz.FastFoodUsefulStuff/manifest.json'
+          unzip -Z1 BentleyPlayz-FastFood2.zip | grep -qx 'BentleyPlayz.FastFoodUsefulStuff/BentleyPlayz.FastFoodUsefulStuff.Smapi.dll'
+
+      - name: Upload installable mod ZIP artifact
+        uses: actions/upload-artifact@v4
         with:
-          create_attestations: false
+          name: BentleyPlayz-FastFood2
+          path: BentleyPlayz-FastFood2.zip
+          if-no-files-found: error
+
+      - name: Publish versioned GitHub Release
+        if: success() && startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Bentley Playz Door Fix ${{ github.ref_name }}
+          body: |
+            Development preview of the Bentley Playz Fast Food SMAPI component.
+            Download BentleyPlayz-FastFood2.zip and extract the included BentleyPlayz.FastFoodUsefulStuff folder into Mods.
+          files: BentleyPlayz-FastFood2.zip
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          fail_on_unmatched_files: true
